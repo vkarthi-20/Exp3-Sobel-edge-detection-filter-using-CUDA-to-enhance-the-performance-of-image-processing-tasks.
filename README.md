@@ -168,21 +168,24 @@ int main() {
 
 ```
 import cv2
-from matplotlib import pyplot as plt
+import matplotlib.pyplot as plt
 
-# Read and display the output image
-output_image_path = '/content/parrot.jpg'
-output_image = cv2.imread(output_image_path, cv2.IMREAD_GRAYSCALE)  # Use IMREAD_GRAYSCALE if it's a single-channel image
+img = cv2.imread('/content/nature.png', 0)
 
-# Display the image
-plt.imshow(output_image, cmap='gray')
-plt.title('Edge Detection Output')
-plt.axis('off')  # Hide the axes
+sobel_x = cv2.Sobel(img, cv2.CV_64F, 1, 0, ksize=3)
+sobel_y = cv2.Sobel(img, cv2.CV_64F, 0, 1, ksize=3)
+
+sobel = cv2.magnitude(sobel_x, sobel_y)
+
+plt.figure(figsize=(8, 6))
+plt.imshow(sobel, cmap='gray')
+plt.title('Sobel Edge Detection Output')
+plt.axis('off')
 plt.show()
 ```
 ## OUTPUT:
 
-<img width="640" height="462" alt="image" src="https://github.com/user-attachments/assets/02709696-bcb3-44ac-bbd7-73142c9097f4" />
+<img width="788" height="482" alt="image" src="https://github.com/user-attachments/assets/f242b516-cace-4b48-b2f9-11f055859ef3" />
 
 
 ## RESULT:
